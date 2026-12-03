@@ -8,5 +8,6 @@
 - Publication des résultats Allure depuis `tests-unitaires` (uniquement sur `ubuntu-latest` et avec `!cancelled()`) et déploiement sur GitHub Pages via le job `rapport-allure` à chaque push sur `main`.
 - Conservation de l'historique entre les runs par récupération des fichiers `history/*.json` depuis le site GitHub Pages précédent avant `allure generate`.
 - URL du rapport publié : <http://127.0.0.1:49765/#>- Débrief : une tendance est plus utile qu'un rapport isolé car elle révèle la trajectoire du projet (dégradation progressive des temps d'exécution, réapparition d'un test instable, baisse du nombre de tests exécutés ou hausse silencieuse des tests ignorés).
+- - Débrief : une tendance est plus utile qu'un rapport isolé car elle révèle la trajectoire du projet (dégradation progressive des durées, réapparition d'un test instable ou baisse silencieuse du nombre de tests exécutés).
 
 ## MED-403
