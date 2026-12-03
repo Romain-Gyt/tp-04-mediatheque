@@ -9,3 +9,5 @@
 - Conservation de l'historique entre les runs : récupération des fichiers JSON du dossier `history/` depuis le site GitHub Pages précédent dans `allure-results/history/` avant l'exécution de `allure generate` (avec repli silencieux au premier déploiement), permettant d'obtenir les 3 points sur le graphique *Trend*.
 - URL du rapport publié : https://<ton-pseudo>.github.io/<ton-depot>/
 - Débrief : une tendance est plus utile qu'un rapport isolé car elle révèle la trajectoire du projet (dégradation progressive des temps d'exécution, réapparition d'un test instable, baisse du nombre de tests exécutés ou hausse silencieuse des tests ignorés).
+
+## MED-403
