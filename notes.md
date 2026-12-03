@@ -4,10 +4,9 @@
 - Correction : remplacement du tirage aléatoire par `Categorie.ADULTE` et suppression de `<rerunFailingTestsCount>2</rerunFailingTestsCount>` dans `pom.xml`.
 - Débrief : `rerunFailingTestsCount` masquait à la fois les tests non déterministes et d'éventuelles conditions de concurrence intermittentes dans le code métier en les faisant repasser au vert silencieusement.
 
-## MED-402 - Un historique entre deux runs
-- Publication des résultats Allure depuis `tests-unitaires` (uniquement sur `ubuntu-latest` pour éviter les doublons de matrice, avec `!cancelled()` pour conserver les échecs) et déploiement du rapport sur GitHub Pages via le job `rapport-allure` à chaque push sur `main`.
-- Conservation de l'historique entre les runs : récupération des fichiers JSON du dossier `history/` depuis le site GitHub Pages précédent dans `allure-results/history/` avant l'exécution de `allure generate` (avec repli silencieux au premier déploiement), permettant d'obtenir les 3 points sur le graphique *Trend*.
-- URL du rapport publié : https://<ton-pseudo>.github.io/<ton-depot>/
-- Débrief : une tendance est plus utile qu'un rapport isolé car elle révèle la trajectoire du projet (dégradation progressive des temps d'exécution, réapparition d'un test instable, baisse du nombre de tests exécutés ou hausse silencieuse des tests ignorés).
+## MED-402 - Un his## MED-402 - Un historique entre deux runs
+- Publication des résultats Allure depuis `tests-unitaires` (uniquement sur `ubuntu-latest` et avec `!cancelled()`) et déploiement sur GitHub Pages via le job `rapport-allure` à chaque push sur `main`.
+- Conservation de l'historique entre les runs par récupération des fichiers `history/*.json` depuis le site GitHub Pages précédent avant `allure generate`.
+- URL du rapport publié : <http://127.0.0.1:49765/#>- Débrief : une tendance est plus utile qu'un rapport isolé car elle révèle la trajectoire du projet (dégradation progressive des temps d'exécution, réapparition d'un test instable, baisse du nombre de tests exécutés ou hausse silencieuse des tests ignorés).
 
 ## MED-403
