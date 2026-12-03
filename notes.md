@@ -10,4 +10,13 @@
 - URL du rapport publié : <http://127.0.0.1:49765/#>- Débrief : une tendance est plus utile qu'un rapport isolé car elle révèle la trajectoire du projet (dégradation progressive des temps d'exécution, réapparition d'un test instable, baisse du nombre de tests exécutés ou hausse silencieuse des tests ignorés).
 - - Débrief : une tendance est plus utile qu'un rapport isolé car elle révèle la trajectoire du projet (dégradation progressive des durées, réapparition d'un test instable ou baisse silencieuse du nombre de tests exécutés).
 
-## MED-403
+## MED-403 - Observer l'API avec Prometheus
+- Configuration de `monitoring/prometheus.yml` pour collecter les métriques de `mediatheque-api` (`/metrics`) toutes les 5 secondes.
+- Requêtes PromQL exécutées pendant le test de charge (`perf/consultation.jmx`, 20 usagers sur 120 s) :
+    - Débit : `sum(rate(mediatheque_http_requests_total[1m]))` → `<ta_valeur> req/s`
+    - Taux d'erreurs 5xx : `sum(rate(mediatheque_http_requests_total{status=~"5.."}[1m])) or vector(0)` → `0`
+    - Latence P95 : `histogram_quantile(0.95, sum by (le) (rate(mediatheque_http_request_duration_seconds_bucket[1m])))` → `<ta_valeur> s`
+- Explosion de cardinalité détectée et corrigée :
+    - **Avant correction :** l'étiquette `path` enregistrait l'URI brute (`/api/documents/L-00001`, etc.), faisant grimper `count({__name__=~"mediatheque_http_.*"})` jusqu'à **~385 000 séries** (plus de 130 000 dès le premier tir de 2 minutes) et augmentant à chaque nouvelle exécution.
+    - **Après correction :** normalisation des routes dans `ServeurApi.java` (`/api/documents/{code}`, `/api/adherents/{numero}/reservations`, `/autre`), stabilisant le nombre de séries à **`<nombre_apres>`** de manière constante d'un run à l'autre.
+- Débrief : Prometheus stocke chaque combinaison unique `(nom_métrique, ensemble_de_labels)` comme une série temporelle distincte en mémoire et dans son index TSDB ; placer un identifiant non borné dans une étiquette provoque une explosion de cardinalité qui sature la mémoire et dégrade fortement les temps de requête.

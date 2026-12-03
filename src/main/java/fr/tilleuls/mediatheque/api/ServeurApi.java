@@ -122,11 +122,29 @@ public class ServeurApi {
             repondre(echange, 500, new Erreur("Erreur interne"));
         } finally {
             String methode = echange.getRequestMethod();
-            String chemin = echange.getRequestURI().getPath();
-            requetes.labelValues(methode, chemin, String.valueOf(echange.getResponseCode())).inc();
-            durees.labelValues(methode, chemin).observe((System.nanoTime() - debut) / 1e9);
+            String route = routeNormalisee(echange.getRequestURI().getPath());
+            requetes.labelValues(methode, route, String.valueOf(echange.getResponseCode())).inc();
+            durees.labelValues(methode, route).observe((System.nanoTime() - debut) / 1e9);
             echange.close();
         }
+    }
+
+    private static String routeNormalisee(String chemin) {
+        if (chemin.equals("/")
+                || chemin.equals("/metrics")
+                || chemin.equals("/health")
+                || chemin.equals("/api/documents")
+                || chemin.equals("/api/emprunts")
+                || chemin.equals("/api/reservations")) {
+            return chemin;
+        }
+        if (chemin.startsWith("/api/documents/")) {
+            return "/api/documents/{code}";
+        }
+        if (chemin.startsWith("/api/adherents/") && chemin.endsWith("/reservations")) {
+            return "/api/adherents/{numero}/reservations";
+        }
+        return "/autre";
     }
 
     private void router(HttpExchange echange) throws IOException {
